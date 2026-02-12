@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="pl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LUNCIA.PL - KOCIA INWAZJA</title>
+
+    <style>
+
+        body {
+
+            margin: 0;
+
+            padding: 0;
+
+            background: #ffffff;
+
+            font-family: 'Arial Black', sans-serif;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            justify-content: center;
+
+            height: 100vh;
+
+            overflow: hidden;
+
+            transition: background 0.1s;
+
+        }
+
+
+        #main-container {
+
+            text-align: center;
+
+            z-index: 100;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            padding: 20px;
+
+            border-radius: 30px;
+
+        }
+
+
+        h1 {
+
+            font-size: 3rem;
+
+            color: #333;
+
+            margin: 0;
+
+        }
+
+
+        #luncia-target {
+
+            width: 300px;
+
+            height: 300px;
+
+            border-radius: 50%;
+
+            border: 10px solid #ff00ff;
+
+            cursor: pointer;
+
+            object-fit: cover;
+
+            margin: 20px 0;
+
+            transition: transform 0.1s;
+
+        }
+
+
+        #luncia-target:active { transform: scale(0.9); }
+
+
+        .counter { font-size: 1.5rem; color: #555; }
+
+
+        #gh-link {
+
+            position: fixed;
+
+            bottom: 20px;
+
+            color: #000;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            z-index: 1000;
+
+        }
+
+
+        /* Latające koty na stronie głównej */
+
+        .flying-luncia {
+
+            position: absolute;
+
+            width: 120px;
+
+            height: 120px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            pointer-events: none;
+
+            z-index: 10;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+    <div id="main-container">
+
+        <h1 id="title">LUNCIA.PL</h1>
+
+        <img src="luncia1.jpg" id="luncia-target" alt="Luncia">
+
+        <div class="counter" id="status">KLIKNIJ 3 RAZY W LUNCIĘ</div>
+
+    </div>
+
+
+    <a href="https://github.com/milosz7-dev" id="gh-link" target="_blank">Stworzone przez: milosz7-dev</a>
+
+
+    <script>
+
+        let clicks = 0;
+
+        const target = document.getElementById('luncia-target');
+
+        const status = document.getElementById('status');
+
+        const title = document.getElementById('title');
+
+
+        // Lista Twoich 5 zdjęć
+
+        const lunciaPhotos = [
+
+            'luncia1.jpg', 
+
+            'luncia2.jpg',
+
+            'luncia3.jpg',
+
+            'luncia4.jpg',
+
+            'luncia5.jpg'
+
+        ];
+
+
+        target.addEventListener('click', () => {
+
+            clicks++;
+
+            
+
+            // Zmiana zdjęcia głównego przy każdym kliknięciu
+
+            target.src = lunciaPhotos[clicks % lunciaPhotos.length];
+
+
+            if (clicks === 1) status.innerText = "RAZ...";
+
+            if (clicks === 2) status.innerText = "DWA...";
+
+
+            if (clicks >= 3) {
+
+                startChaos();
+
+            }
+
+        });
+
+
+        function startChaos() {
+
+            status.innerText = "LUNCIA ATAKUJE!!!";
+
+            title.innerText = "MIAU! MIAU! MIAU!";
+
+            
+
+            // Efekt mrugania tła (Ptoszek Style)
+
+            setInterval(() => {
+
+                document.body.style.backgroundColor = 
+
+                    document.body.style.backgroundColor === 'red' ? 'yellow' : 'red';
+
+            }, 100);
+
+
+            // Tworzenie latających zdjęć na stronie
+
+            setInterval(spawnFlyingLuncia, 200);
+
+
+            // Otwieranie uciekających okienek
+
+            // Musisz kliknąć "Zezwalaj na pop-upy" w przeglądarce!
+
+            for(let i = 0; i < 5; i++) {
+
+                spawnPopup();
+
+            }
+
+        }
+
+
+        function spawnFlyingLuncia() {
+
+            const img = document.createElement('img');
+
+            img.src = lunciaPhotos[Math.floor(Math.random() * lunciaPhotos.length)];
+
+            img.className = 'flying-luncia';
+
+            
+
+            // Losowa pozycja startowa
+
+            let x = Math.random() * window.innerWidth;
+
+            let y = Math.random() * window.innerHeight;
+
+            
+
+            img.style.left = x + 'px';
+
+            img.style.top = y + 'px';
+
+            document.body.appendChild(img);
+
+
+            // Prosta animacja lotu
+
+            let speedX = (Math.random() - 0.5) * 10;
+
+            let speedY = (Math.random() - 0.5) * 10;
+
+
+            function animate() {
+
+                x += speedX;
+
+                y += speedY;
+
+                img.style.left = x + 'px';
+
+                img.style.top = y + 'px';
+
+                if(x > window.innerWidth || x < -150 || y > window.innerHeight || y < -150) {
+
+                    img.remove();
+
+                } else {
+
+                    requestAnimationFrame(animate);
+
+                }
+
+            }
+
+            animate();
+
+        }
+
+
+        function spawnPopup() {
+
+            const w = 300;
+
+            const h = 300;
+
+            const left = Math.random() * (screen.width - w);
+
+            const top = Math.random() * (screen.height - h);
+
+            const randomImg = lunciaPhotos[Math.floor(Math.random() * lunciaPhotos.length)];
+
+
+            const win = window.open("", "_blank", `width=${w},height=${h},left=${left},top=${top}`);
+
+            
+
+            if (win) {
+
+                win.document.write(`
+
+                    <html>
+
+                    <body style="margin:0; overflow:hidden; background:black;">
+
+                        <img src="${window.location.href.replace('index.html', '')}${randomImg}" 
+
+                             style="width:100%; height:100%; object-fit:cover;">
+
+                        <script>
+
+                            window.onmouseover = function() {
+
+                                window.moveTo(
+
+                                    Math.random() * (screen.width - 300),
+
+                                    Math.random() * (screen.height - 300)
+
+                                );
+
+                            };
+
+                        <\/script>
+
+                    </body>
+
+                    </html>
+
+                `);
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html> 
